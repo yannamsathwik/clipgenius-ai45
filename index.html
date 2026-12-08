@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipGenius AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090d18;color:#f5f7ff;
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+  padding:20px 6%;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid #20283a;
+}
+.logo{font-size:23px;font-weight:bold;color:#9b8cff}
+.logo span{color:white}
+.tag{font-size:12px;color:#a7abc0}
+main{max-width:900px;margin:65px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:clamp(32px,7vw,52px);margin-bottom:15px}
+.hero h1 span{color:#9b8cff}
+.hero p{color:#a7abc0;line-height:1.6}
+.panel{
+  background:#121a2b;border:1px solid #29334b;
+  border-radius:18px;padding:25px;
+}
+label{display:block;margin:15px 0 9px;font-weight:bold}
+input,select{
+  width:100%;padding:15px;border-radius:10px;
+  border:1px solid #36415b;background:#0b1220;
+  color:white;font-size:15px;outline:none;
+}
+button{
+  width:100%;padding:16px;margin-top:20px;
+  background:linear-gradient(90deg,#7659f5,#a45cf5);
+  border:0;border-radius:10px;color:white;
+  font-size:16px;font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.8}
+#message{
+  margin-top:18px;padding:14px;border-radius:10px;
+  background:#202943;color:#c9c5ff;
+  line-height:1.5;display:none;
+}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:25px;
+}
+.feature{
+  background:#121a2b;border:1px solid #29334b;
+  padding:20px;border-radius:13px;
+}
+.feature h3{font-size:16px;margin-bottom:9px}
+.feature p{font-size:13px;color:#a7abc0;line-height:1.5}
+footer{text-align:center;color:#777f96;padding:35px 15px;font-size:12px}
+@media(max-width:600px){
+  main{margin:35px auto;padding:16px}
+  .features{grid-template-columns:1fr}
+  .panel{padding:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Clip<span>Genius</span> AI</div>
+  <div class="tag">AI VIDEO CLIPPER</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Turn Long Videos Into<br><span>Viral Shorts</span></h1>
+    <p>Transform your videos into engaging short-form content.<br>
+    Your AI clipping workspace starts here.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🎬 Create Your Clips</h2>
+    <label for="videoUrl">YouTube video URL</label>
+    <input id="videoUrl" type="url"
+      placeholder="Paste your YouTube link here">
+
+    <label for="duration">Clip duration</label>
+    <select id="duration">
+      <option value="30">30 seconds</option>
+      <option value="45" selected>45 seconds</option>
+      <option value="60">60 seconds</option>
+    </select>
+
+    <label for="format">Video format</label>
+    <select id="format">
+      <option value="9:16">Vertical (9:16)</option>
+      <option value="16:9">Landscape (16:9)</option>
+    </select>
+
+    <button onclick="createClips()">Generate AI Clips ✨</button>
+    <div id="message"></div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h3>🤖 AI Selection</h3>
+      <p>Find interesting moments automatically.</p>
+    </div>
+    <div class="feature">
+      <h3>💬 Smart Captions</h3>
+      <p>Generate subtitles for your short videos.</p>
+    </div>
+    <div class="feature">
+      <h3>📱 Vertical Clips</h3>
+      <p>Prepare content for Shorts and Reels.</p>
+    </div>
+  </section>
+</main>
+
+<footer>ClipGenius AI · Your video creation workspace</footer>
+
+<script>
+function createClips(){
+  const url=document.getElementById("videoUrl").value.trim();
+  const message=document.getElementById("message");
+  const valid=/^(https?:\/\/)?(www\.)?(youtube\.com\/(watch\?v=|shorts\/)|youtu\.be\/)[\w-]+/i;
+
+  message.style.display="block";
+
+  if(!valid.test(url)){
+    message.textContent="Please enter a valid YouTube video URL.";
+    return;
+  }
+
+  message.textContent=
+    "Your video link is ready! The website interface is working. " +
+    "AI processing, captions and MP4 downloads will be enabled " +
+    "after we connect the video-processing backend.";
+}
+</script>
+</body>
+</html>
